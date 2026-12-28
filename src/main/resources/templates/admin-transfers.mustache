@@ -1,0 +1,20 @@
+{{>header}}
+<div class="table">
+<table>
+  <thead><tr><th>Дата</th><th>От</th><th>Към</th><th>Основание</th><th class="number">Сума</th><th></th></tr></thead>
+  <tbody>
+  {{#transfers}}
+  <tr>
+    <td>{{date}}</td><td class="iban">{{from}}</td><td class="iban">{{to}}</td><td>{{description}}</td>
+    <td class="number">{{amount}}</td>
+    <td class="actions">
+      <form method="post" action="/admin/transfers/{{id}}/approve"><button>Одобри</button></form>
+      <form method="post" action="/admin/transfers/{{id}}/reject"><button class="secondary">Откажи</button></form>
+    </td>
+  </tr>
+  {{/transfers}}
+  {{^transfers}}<tr><td colspan="6" class="empty">Няма чакащи преводи.</td></tr>{{/transfers}}
+  </tbody>
+</table>
+</div>
+{{>footer}}

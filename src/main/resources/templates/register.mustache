@@ -1,0 +1,9 @@
+{{>header}}
+<form class="card narrow" method="post" action="/register">
+  <label>Име и фамилия <input name="fullName" autocomplete="name" maxlength="100" required></label>
+  <label>Имейл <input type="email" name="email" autocomplete="username" required></label>
+  <label>Парола <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+  <button>Създай профил</button>
+  <p class="hint">Вече имате профил? <a href="/login">Влезте</a></p>
+</form>
+{{>footer}}

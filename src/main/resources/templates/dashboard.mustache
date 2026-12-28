@@ -1,0 +1,12 @@
+{{>header}}
+<section class="card balance">
+  <p class="hint">Наличност</p>
+  <p class="amount">{{account.balance}}</p>
+  <p>IBAN: <span class="iban">{{account.iban}}</span></p>
+</section>
+{{#hasWaitingRequests}}
+<p class="message info">Заявки, които чакат да ги платите: {{waitingRequests}}. <a href="/requests">Прегледайте ги</a></p>
+{{/hasWaitingRequests}}
+<h2>Последни движения</h2>
+{{>entries}}
+{{>footer}}

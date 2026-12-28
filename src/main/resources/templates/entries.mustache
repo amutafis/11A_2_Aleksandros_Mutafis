@@ -1,0 +1,19 @@
+<div class="table">
+<table>
+  <thead><tr><th>Дата</th><th>Другата страна</th><th>Основание</th><th>Статус</th><th class="number">Сума</th></tr></thead>
+  <tbody>
+  {{#entries}}
+  <tr>
+    <td>{{date}}</td>
+    <td class="iban">{{counterparty}}</td>
+    <td>{{description}}</td>
+    <td><span class="status {{statusStyle}}">{{status}}</span></td>
+    <td class="number {{#incoming}}incoming{{/incoming}}">{{amount}}</td>
+  </tr>
+  {{/entries}}
+  {{^entries}}
+  <tr><td colspan="5" class="empty">Няма движения.</td></tr>
+  {{/entries}}
+  </tbody>
+</table>
+</div>

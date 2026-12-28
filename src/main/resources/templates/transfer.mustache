@@ -1,0 +1,9 @@
+{{>header}}
+<form class="card narrow" method="post" action="/transfers">
+  <label>IBAN на получателя <input name="iban" class="iban" maxlength="42" required></label>
+  <label>Сума (EUR) <input name="amount" inputmode="decimal" placeholder="0.00" required></label>
+  <label>Основание <input name="description" maxlength="140"></label>
+  <button>Изпрати</button>
+  <p class="hint">Преводите към клиенти на ПейТУЕС пристигат веднага. Преводите към други банки чакат одобрение от администратор.</p>
+</form>
+{{>footer}}

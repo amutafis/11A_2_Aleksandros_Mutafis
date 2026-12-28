@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} | ПейТУЕС</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">ПейТУЕС</a>
+  <nav>
+    {{#isClient}}
+    <a href="/dashboard">Сметка</a>
+    <a href="/transfers">Нов превод</a>
+    <a href="/requests">Заявки</a>
+    <a href="/history">История</a>
+    {{/isClient}}
+    {{#isAdmin}}
+    <a href="/admin/transfers">Чакащи преводи</a>
+    <a href="/admin/clients">Клиенти</a>
+    {{/isAdmin}}
+  </nav>
+  {{#user}}
+  <form class="logout" method="post" action="/logout">
+    <span>{{fullName}}</span>
+    <button class="link">Изход</button>
+  </form>
+  {{/user}}
+</header>
+<main>
+  <h1>{{title}}</h1>
+  {{#success}}<p class="message ok" role="status">{{success}}</p>{{/success}}
+  {{#error}}<p class="message bad" role="alert">{{error}}</p>{{/error}}

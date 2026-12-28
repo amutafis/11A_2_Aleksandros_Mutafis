@@ -1,0 +1,20 @@
+{{>header}}
+<div class="table">
+<table>
+  <thead><tr><th>Име</th><th>Имейл</th><th>Състояние</th><th></th></tr></thead>
+  <tbody>
+  {{#clients}}
+  <tr>
+    <td>{{fullName}}</td><td>{{email}}</td>
+    <td>{{#blocked}}<span class="status rejected">Блокиран</span>{{/blocked}}{{^blocked}}<span class="status completed">Активен</span>{{/blocked}}</td>
+    <td class="actions">
+      {{#blocked}}<form method="post" action="/admin/clients/{{id}}/unblock"><button>Отблокирай</button></form>{{/blocked}}
+      {{^blocked}}<form method="post" action="/admin/clients/{{id}}/block"><button class="secondary">Блокирай</button></form>{{/blocked}}
+    </td>
+  </tr>
+  {{/clients}}
+  {{^clients}}<tr><td colspan="4" class="empty">Няма клиенти.</td></tr>{{/clients}}
+  </tbody>
+</table>
+</div>
+{{>footer}}

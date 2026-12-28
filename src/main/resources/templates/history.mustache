@@ -1,0 +1,18 @@
+{{>header}}
+<form class="filters" method="get" action="/history">
+  <label>Посока
+    <select name="direction">
+      <option value="">Всички</option>
+      {{#directions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/directions}}
+    </select>
+  </label>
+  <label>Статус
+    <select name="status">
+      <option value="">Всички</option>
+      {{#statuses}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/statuses}}
+    </select>
+  </label>
+  <button>Филтрирай</button>
+</form>
+{{>entries}}
+{{>footer}}

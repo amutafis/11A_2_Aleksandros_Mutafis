@@ -1,0 +1,52 @@
+{{>header}}
+<h2>Нова заявка</h2>
+<form class="card narrow" method="post" action="/requests">
+  <label>Имейл на платеца <input type="email" name="email" required></label>
+  <label>Сума (EUR) <input name="amount" inputmode="decimal" placeholder="0.00" required></label>
+  <label>Основание <input name="description" maxlength="140"></label>
+  <button>Поискай плащане</button>
+</form>
+
+<h2>Получени</h2>
+<div class="table">
+<table>
+  <thead><tr><th>Дата</th><th>От</th><th>Основание</th><th class="number">Сума</th><th>Статус</th><th></th></tr></thead>
+  <tbody>
+  {{#received}}
+  <tr>
+    <td>{{date}}</td><td>{{requester}}</td><td>{{description}}</td><td class="number">{{amount}}</td>
+    <td><span class="status {{statusStyle}}">{{status}}</span></td>
+    <td class="actions">
+      {{#pending}}
+      <form method="post" action="/requests/{{id}}/pay"><button>Плати</button></form>
+      <form method="post" action="/requests/{{id}}/decline"><button class="secondary">Откажи</button></form>
+      {{/pending}}
+    </td>
+  </tr>
+  {{/received}}
+  {{^received}}<tr><td colspan="6" class="empty">Няма получени заявки.</td></tr>{{/received}}
+  </tbody>
+</table>
+</div>
+
+<h2>Изпратени</h2>
+<div class="table">
+<table>
+  <thead><tr><th>Дата</th><th>До</th><th>Основание</th><th class="number">Сума</th><th>Статус</th><th></th></tr></thead>
+  <tbody>
+  {{#sent}}
+  <tr>
+    <td>{{date}}</td><td>{{payer}}</td><td>{{description}}</td><td class="number">{{amount}}</td>
+    <td><span class="status {{statusStyle}}">{{status}}</span></td>
+    <td class="actions">
+      {{#pending}}
+      <form method="post" action="/requests/{{id}}/cancel"><button class="secondary">Оттегли</button></form>
+      {{/pending}}
+    </td>
+  </tr>
+  {{/sent}}
+  {{^sent}}<tr><td colspan="6" class="empty">Няма изпратени заявки.</td></tr>{{/sent}}
+  </tbody>
+</table>
+</div>
+{{>footer}}
